@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With n=0 or n<min S, the legal set is empty and the player's probability is zero. Below the largest move, removing unavailable moves leaves the same legal set and recursion.",
+      "clause": "win-probability",
+      "conclusion": "The nonempty branch equals the complement of the opposing average. When n≥max S it becomes the full-move recurrence in equation (2).",
+      "definitions": "The filter keeps 0<s≤n. The attached finite sum adds one opposing probability per legal move and division by the legal cardinality implements uniform choice.",
+      "dependencies": "The recursive definition relies on natural subtraction and Finset.attach. The proof compares the same recurrence by strong induction using the upstream winProb_eq.",
+      "hypotheses": "Every move of an admissible S is positive by oddness. The nonempty branch gives a positive cardinality, and all its predecessors n−s are strictly smaller than n.",
+      "nonvacuity": "For S={3,5}, at n=3 the sole legal predecessor is 0 and the probability is one. At n=5 the two legal predecessors are 2 and 0, both with probability zero.",
+      "quantifiers": "For each admissible finite S and every natural pile size n, the definitions give the next player's probability of winning.",
+      "scope_and_credit": "The recurrence is from Capitelli–Somma §1, rules (3)–(4) and equations (1)–(2), pp. 1–2, for the fixed one-pile subtraction set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s=M the index range starts at zero. A repeated residual root stays in Q with its full multiplicity, and its generalized root component remains in the kernel of Q(E).",
+      "clause": "normalized-cofactor",
+      "conclusion": "The displayed quotient is (Q(E)(a−1/2))₀/Q(−1). It extracts the unique −1 component since Q(E) annihilates the residual sequence and acts on (−1)^n by Q(−1).",
+      "definitions": "With d=|S| and M=max S, χ(X)=dX^M+Σ_s X^(M−s). Factoring each X^(M−s)(1+X^s) gives cofactor coefficients (−1)^i at indices M−s≤i<M because M−s is even.",
+      "dependencies": "The Lean definition uses the supremum of a nonempty natural Finset, exact finite ranges and real arithmetic. The source identity follows from equation (4) and the cofactor normalization in equation (12).",
+      "hypotheses": "The set is nonempty and all moves are positive odd integers. Hence M−s is exact natural subtraction, Q(−1)=Σ_s s>0, and −1 is simple.",
+      "nonvacuity": "For S={1}, χ=X+1, Q=1 and the numerator is the centered initial value −1/2. For S={3,5}, the two tail windows have total numerator −1 and denominator 8.",
+      "quantifiers": "For every admissible S, the outer sum covers all s∈S and the inner range has precisely the s indices from M−s through M−1.",
+      "scope_and_credit": "Capitelli and Somma define the alternating mode in equations (3)–(5) and §3 pp. 8–9. The cofactor projection extends the coefficient interpretation to repeated residual roots. The proof connects it to the TrureTuring parity-limit parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton case is included. There is no assumption on the multiplicities of residual roots or on membership of 1 in an admissible set.",
+      "clause": "question-3-4",
+      "conclusion": "The Lean proposition states α₁≠0 universally, the affirmative answer to Question 3.4. The distinct parity limits follow from that nonzero coefficient.",
+      "definitions": "The function in the conclusion is the normalized coefficient of the (−1)^n term from the preceding clause. It depends on the same uniform-move recurrence as the paper.",
+      "dependencies": "The proof uses the fixed parity-limit theorem and the fixed nonconvergence theorem. If α₁=0, both subsequences converge to 1/2 and the maximum of their cutoffs yields convergence of the whole sequence.",
+      "hypotheses": "The Lean hypotheses are nonemptiness, oddness of every member and S.gcd id=1. Section 3 supplies gcd one and the context following Theorem 3.2 supplies all-oddness.",
+      "nonvacuity": "The three-move set {3,5,7} and the singleton {1} both satisfy the hypotheses. The domain thus includes both deterministic and genuinely randomized games.",
+      "quantifiers": "The target ranges over every finite natural-number set satisfying the hypotheses, covering the ordered presentation k₁<⋯<kₜ for every positive cardinality.",
+      "scope_and_credit": "This is the open question asked by Capitelli and Somma in §3 p. 9 and the equivalent qualitative conjecture on p. 7. The TrureTuring declarations provide the later solution. Exact values in §4.1 and root simplicity in Conjecture 3.3 are separate claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c2e963bcba69a371d03666cb3ceb50464aa57eae3daba6faaa1875fdf90d1a3",
+  "repository": "lean4human/L4H-20261209-074402-1F52-CapitelliSommaQuestion34NonzeroAlternatingCoefficient",
+  "reviewer_operation": "site-review-WqKthIXxHdcm6HXeEKzY3CVGgSZ9Xg1iJGZ5p5ctcn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese statements preserve the full nonvanishing question in arXiv:2405.19593v1, §3 p. 9. The preceding text identifies α₁ with the root −1 in the all-odd case left by Theorem 3.2. The finite-set recurrence agrees with the stochastic rules on pp. 1–2 and with the deletion of unavailable moves in equation (2). If E denotes the forward shift and u=a−1/2, then χ(E)u=0 and the cofactor Q=χ/(X+1) satisfies Q(−1)=Σ_s s>0. Thus v=Q(E)u/Q(−1) obeys (E+1)v=0 and Q(E)(u−v)=0. This makes v₀ exactly the alternating coefficient, including when another root repeats. Proposition 3.1 puts every other root strictly inside the unit circle, so each residual term P(n)z^n tends to zero even with multiplicity. The coefficient is therefore nonzero exactly when the full sequence fails to converge. This accounts for the whole gcd-one nonconvergence question in §3 while leaving exact parity-limit values and the simplicity of all roots as distinct claims. The fixed paper poses the general question, with singleton and two-move cases treated earlier.",
+  "source_digest": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1",
+  "target_id": "proposition"
+}

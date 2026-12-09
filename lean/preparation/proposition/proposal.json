@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At pile size $n$, choose uniformly from the legal subtractions $A_n=\\{s\\in S:s\\le n\\}$. The player with no legal move loses. The next player's winning probability $a_n^S$ is zero when $A_n$ is empty and otherwise satisfies $a_n^S=1-|A_n|^{-1}\\sum_{s\\in A_n}a_{n-s}^S$.",
+      "id": "win-probability",
+      "lean_fragment": "def capitelliSommaLegalMoves (S : Finset ℕ) (n : ℕ) : Finset ℕ :=\n  S.filter fun s => 0 < s ∧ s ≤ n\n\n/-- The next player's winning probability under uniform choice among legal moves. -/\nnoncomputable def capitelliSommaWinProb (S : Finset ℕ) (n : ℕ) : ℝ :=\n  if h : (capitelliSommaLegalMoves S n).Nonempty then\n    1 - (∑ s ∈ (capitelliSommaLegalMoves S n).attach,\n      capitelliSommaWinProb S (n - s.1)) / (capitelliSommaLegalMoves S n).card\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The characteristic polynomial of the centered recurrence is $\\chi_S(X)=|S|X^M+\\sum_{s\\in S}X^{M-s}$. Let $\\alpha_1$ be the coefficient of the simple root $-1$ in the recurrence expansion of $a_n^S-\\tfrac12$. Equivalently, apply the coefficients of $\\chi_S(X)/(X+1)$ to the centered initial values and divide by $\\chi_S'(-1)$:\n$$\n\\alpha_1=\\frac{\\sum_{s\\in S}\\sum_{i=M-s}^{M-1}(-1)^i(a_i^S-\\tfrac12)}{\\sum_{s\\in S}s}.\n$$",
+      "id": "normalized-cofactor",
+      "lean_fragment": "noncomputable def capitelliSommaAlphaOne (S : Finset ℕ) : ℝ :=\n  let M := S.sup id\n  (∑ s ∈ S, ∑ r ∈ Finset.range s,\n    (-1 : ℝ) ^ (M - s + r) * (capitelliSommaWinProb S (M - s + r) - 1 / 2)) /\n    (∑ s ∈ S, (s : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\alpha_1\\ne0$ for every such $S$?",
+      "id": "question-3-4",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Finset ℕ, S.Nonempty → (∀ s ∈ S, Odd s) → S.gcd id = 1 →\n    capitelliSommaAlphaOne S ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the real win probabilities by the legal-move recurrence and isolates the alternating component by applying the normalized characteristic cofactor to the centered initial values.",
+      "credit": "Nicolás Capitelli and Francisco Somma asked Question 3.4 and proved the root bound in Proposition 3.1 of arXiv:2405.19593v1. The fixed TrureTuring nonconvergence and parity-limit theorems give the affirmative answer through the signed-window identity.",
+      "motivation": "The modulus bound in Proposition 3.1 leaves the simple root −1 as the only possible sustained oscillation for an all-odd coprime subtraction set. Question 3.4 asks whether that oscillation always occurs.",
+      "statement": "Let $S$ be a finite nonempty set of positive odd integers with $\\gcd S=1$, and let $M=\\max S$. At pile size $n$, choose uniformly from the legal subtractions $A_n=\\{s\\in S:s\\le n\\}$. The player with no legal move loses. The next player's winning probability $a_n^S$ is zero when $A_n$ is empty and otherwise satisfies $a_n^S=1-|A_n|^{-1}\\sum_{s\\in A_n}a_{n-s}^S$.\n\nThe characteristic polynomial of the centered recurrence is $\\chi_S(X)=|S|X^M+\\sum_{s\\in S}X^{M-s}$. Let $\\alpha_1$ be the coefficient of the simple root $-1$ in the recurrence expansion of $a_n^S-\\tfrac12$. Equivalently, apply the coefficients of $\\chi_S(X)/(X+1)$ to the centered initial values and divide by $\\chi_S'(-1)$:\n$$\n\\alpha_1=\\frac{\\sum_{s\\in S}\\sum_{i=M-s}^{M-1}(-1)^i(a_i^S-\\tfrac12)}{\\sum_{s\\in S}s}.\n$$\nIs $\\alpha_1\\ne0$ for every such $S$?",
+      "title": "Nonvanishing of the alternating coefficient in all-odd randomized subtraction games (Capitelli–Somma Question 3.4)"
+    },
+    "zh": {
+      "contribution": "Lean 按合法走法递推定义实数胜率，并将归一化特征余因子的系数作用于中心化初值，提取对应于 −1 的交替项。",
+      "credit": "Nicolás Capitelli 与 Francisco Somma 在 arXiv:2405.19593v1 提出问题 3.4，并在命题 3.1 证明特征根的模界。固定版本的 TrureTuring 不收敛定理和奇偶极限定理经带符号滑动窗口恒等式推出肯定答案。",
+      "motivation": "原文命题 3.1 给出特征根的模界。对全奇且互素的减法集，单根 −1 是唯一能持续贡献振荡的根。问题 3.4 问该振荡是否总会出现。",
+      "statement": "设 $S$ 是由正奇数组成的有限非空集合，满足 $\\gcd S=1$，记 $M=\\max S$。当堆中有 $n$ 枚筹码时，从合法减法 $A_n=\\{s\\in S:s\\le n\\}$ 中等概率选择一步。无合法走法的玩家判负。记下一位行动者的胜率为 $a_n^S$。若 $A_n$ 为空，则 $a_n^S=0$。否则 $a_n^S=1-|A_n|^{-1}\\sum_{s\\in A_n}a_{n-s}^S$。\n\n中心化递推的特征多项式为 $\\chi_S(X)=|S|X^M+\\sum_{s\\in S}X^{M-s}$。记 $\\alpha_1$ 为 $a_n^S-\\tfrac12$ 的递推展开中单根 $-1$ 对应的系数。将 $\\chi_S(X)/(X+1)$ 的各项系数与中心化初值对应相乘、求和，再除以 $\\chi_S'(-1)$，便得到同一系数\n$$\n\\alpha_1=\\frac{\\sum_{s\\in S}\\sum_{i=M-s}^{M-1}(-1)^i(a_i^S-\\tfrac12)}{\\sum_{s\\in S}s}.\n$$\n对每个这样的 $S$，是否都有 $\\alpha_1\\ne0$？",
+      "title": "全奇随机减法游戏的交替项系数是否非零（Capitelli–Somma 问题 3.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-074402-1F52-CapitelliSommaQuestion34NonzeroAlternatingCoefficient",
+  "review_scope": {
+    "boundary_cases": "The gcd-one singleton is S={1}, for which a₀=0 and α₁=−1/2. Below the first available move the recurrence gives zero. The cofactor uses only indices 0 through M−1, and positivity of the moves ensures its denominator is positive.",
+    "correspondence": {
+      "conclusion": "The real coefficient of the alternating component in the centered winning-probability sequence is nonzero for every admissible set.",
+      "correspondence": "For M=max S and odd s, the contribution X^(M−s)(1+X^s) to χ divides by X+1 with coefficients (−1)^i at M−s≤i<M. The cofactor at −1 is Σ_s s>0, and applying it to the centered initial values divided by this number extracts the unique −1 component.",
+      "definitions": "A legal move is a positive element of S at most the pile size. The win probability is zero at a terminal position and otherwise one minus the average of the opposing probabilities. Centering it by one half gives the homogeneous characteristic recurrence.",
+      "hypotheses": "The universal domain is a finite nonempty set of distinct odd positive moves with gcd one. The all-odd restriction comes from the case left by Theorem 3.2 and gives meaning to the coefficient for the root −1.",
+      "reviewer": "site-review-WqKthIXxHdcm6HXeEKzY3CVGgSZ9Xg1iJGZ5p5ctcn0",
+      "scope": "This covers all admissible cardinalities in Question 3.4 and the equivalent qualitative nonconvergence in the gcd-one setting of §3. Conjecture 3.3 asks about all root multiplicities, §4.1 asks for exact limits, and §§4.2–4.3 concern different game rules.",
+      "source_statement": "Nicolás Capitelli and Francisco Somma, On sequences arising from randomizing subtraction games, arXiv:2405.19593v1, Question 3.4, §3, printed and PDF p. 9. Read with §3 pp. 7–8, equations (2)–(5) pp. 2–3 and the identification of the root in §4.1 p. 9."
+    },
+    "dependencies": "The frozen statement uses Mathlib finite sets, finite gcds and real arithmetic. The correspondence uses the recurrence and characteristic polynomial in equations (2)–(5) and Proposition 3.1. The proof adapter uses fixed TrureTuring recurrence, nonconvergence and parity-limit declarations.",
+    "domains": "Moves and pile sizes are natural numbers, with zero included as a pile size. A Finset records move size without multiplicity. The recurrence and coefficient take real values, with natural cardinalities and move sizes cast to reals where used as divisors.",
+    "nonvacuity": "For the admissible set S={3,5}, the first five win probabilities are 0,0,0,1,1. The cofactor numerator is −1 and its denominator is 8, so the resulting coefficient is −1/8.",
+    "preparer": "site-publication-03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
+    "reviewer": "site-review-WqKthIXxHdcm6HXeEKzY3CVGgSZ9Xg1iJGZ5p5ctcn0",
+    "source_sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1",
+    "target_digest": "69fc208210291e8b302528d3d5657628faf1c8a609a838cb3c6a74e6da121070"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolás Capitelli",
+      "Francisco Somma"
+    ],
+    "locator": "arXiv:2405.19593v1, Question 3.4, §3, printed and PDF p. 9. The all-odd context is on pp. 7–8. Equations (2)–(5) define the recurrence and coefficient on pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Capitelli and Somma posed the question and proved the characteristic-root bound and simplicity of −1 in Proposition 3.1. TrureTuring established all-odd nonconvergence and exact parity limits. The signed-window identity identifies their limit parameter with the characteristic coefficient and yields the affirmative answer.",
+    "revision": "03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
+    "sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1"
+  },
+  "source_digest": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1",
+  "sources": {
+    "README.md": {
+      "sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen scoped BigOperators\n\n/-- Legal moves from a pile of size `n`. -/\ndef capitelliSommaLegalMoves (S : Finset ℕ) (n : ℕ) : Finset ℕ :=\n  S.filter fun s => 0 < s ∧ s ≤ n\n\n/-- The next player's winning probability under uniform choice among legal moves. -/\nnoncomputable def capitelliSommaWinProb (S : Finset ℕ) (n : ℕ) : ℝ :=\n  if h : (capitelliSommaLegalMoves S n).Nonempty then\n    1 - (∑ s ∈ (capitelliSommaLegalMoves S n).attach,\n      capitelliSommaWinProb S (n - s.1)) / (capitelliSommaLegalMoves S n).card\n  else 0\ntermination_by n\ndecreasing_by\n  have hs := (Finset.mem_filter.mp s.2).2\n  omega\n\n/-- The coefficient of the simple root `-1`, obtained by applying the coefficients of\n`χ_S(X)/(X+1)` to the centered initial values and normalizing by `χ_S'(-1)`.\nFor odd moves and `M = max S`, each move `s` contributes weight `(-1)^i`\nto the indices `M - s ≤ i < M`. -/\nnoncomputable def capitelliSommaAlphaOne (S : Finset ℕ) : ℝ :=\n  let M := S.sup id\n  (∑ s ∈ S, ∑ r ∈ Finset.range s,\n    (-1 : ℝ) ^ (M - s + r) * (capitelliSommaWinProb S (M - s + r) - 1 / 2)) /\n    (∑ s ∈ S, (s : ℝ))\n\n/-- Capitelli–Somma, arXiv:2405.19593v1, Question 3.4 in the all-odd case of §3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset ℕ, S.Nonempty → (∀ s ∈ S, Odd s) → S.gcd id = 1 →\n    capitelliSommaAlphaOne S ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "69fc208210291e8b302528d3d5657628faf1c8a609a838cb3c6a74e6da121070"
+  },
+  "target_id": "proposition"
+}
