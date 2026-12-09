@@ -24,6 +24,30 @@
           "value": "该系数非零意味着，对每个全奇且最大公因数为一的减法集，偶数与奇数堆大小对应的胜率子序列有不同的极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The gcd-one singleton is S={1}, for which a₀=0 and α₁=−1/2. Below the first available move the recurrence gives zero. The cofactor uses only indices 0 through M−1, and positivity of the moves ensures its denominator is positive.",
+        "correspondence": {
+          "conclusion": "The real coefficient of the alternating component in the centered winning-probability sequence is nonzero for every admissible set.",
+          "correspondence": "For M=max S and odd s, the contribution X^(M−s)(1+X^s) to χ divides by X+1 with coefficients (−1)^i at M−s≤i<M. The cofactor at −1 is Σ_s s>0, and applying it to the centered initial values divided by this number extracts the unique −1 component.",
+          "definitions": "A legal move is a positive element of S at most the pile size. The win probability is zero at a terminal position and otherwise one minus the average of the opposing probabilities. Centering it by one half gives the homogeneous characteristic recurrence.",
+          "hypotheses": "The universal domain is a finite nonempty set of distinct odd positive moves with gcd one. The all-odd restriction comes from the case left by Theorem 3.2 and gives meaning to the coefficient for the root −1.",
+          "reviewer": "site-review-WqKthIXxHdcm6HXeEKzY3CVGgSZ9Xg1iJGZ5p5ctcn0",
+          "scope": "This covers all admissible cardinalities in Question 3.4 and the equivalent qualitative nonconvergence in the gcd-one setting of §3. Conjecture 3.3 asks about all root multiplicities, §4.1 asks for exact limits, and §§4.2–4.3 concern different game rules.",
+          "source_statement": "Nicolás Capitelli and Francisco Somma, On sequences arising from randomizing subtraction games, arXiv:2405.19593v1, Question 3.4, §3, printed and PDF p. 9. Read with §3 pp. 7–8, equations (2)–(5) pp. 2–3 and the identification of the root in §4.1 p. 9."
+        },
+        "dependencies": "The frozen statement uses Mathlib finite sets, finite gcds and real arithmetic. The correspondence uses the recurrence and characteristic polynomial in equations (2)–(5) and Proposition 3.1. The proof adapter uses fixed TrureTuring recurrence, nonconvergence and parity-limit declarations.",
+        "domains": "Moves and pile sizes are natural numbers, with zero included as a pile size. A Finset records move size without multiplicity. The recurrence and coefficient take real values, with natural cardinalities and move sizes cast to reals where used as divisors.",
+        "evidence": {
+          "audit_sha256": "3800bec54c8367add25336d05f59e97bc78906a9d71f14b0bce074f72ae1e081",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c2e963bcba69a371d03666cb3ceb50464aa57eae3daba6faaa1875fdf90d1a3"
+        },
+        "nonvacuity": "For the admissible set S={3,5}, the first five win probabilities are 0,0,0,1,1. The cofactor numerator is −1 and its denominator is 8, so the resulting coefficient is −1/8.",
+        "preparer": "site-publication-03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
+        "reviewer": "site-review-WqKthIXxHdcm6HXeEKzY3CVGgSZ9Xg1iJGZ5p5ctcn0",
+        "source_sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1",
+        "target_digest": "69fc208210291e8b302528d3d5657628faf1c8a609a838cb3c6a74e6da121070"
+      },
       "source": {
         "authors": [
           "Nicolás Capitelli",
@@ -35,7 +59,7 @@
         "revision": "03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
         "sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69fc208210291e8b302528d3d5657628faf1c8a609a838cb3c6a74e6da121070"
     }
   }
