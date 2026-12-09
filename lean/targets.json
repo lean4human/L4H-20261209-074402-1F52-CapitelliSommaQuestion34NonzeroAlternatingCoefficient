@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-074402-1F52-CapitelliSommaQuestion34NonzeroAlternatingCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a finite nonempty set of positive odd integers with $\\gcd S=1$, and let $M=\\max S$. At pile size $n$, choose uniformly from the legal subtractions $A_n=\\{s\\in S:s\\le n\\}$. The player with no legal move loses. The next player's winning probability $a_n^S$ is zero when $A_n$ is empty and otherwise satisfies $a_n^S=1-|A_n|^{-1}\\sum_{s\\in A_n}a_{n-s}^S$.\n\nThe characteristic polynomial of the centered recurrence is $\\chi_S(X)=|S|X^M+\\sum_{s\\in S}X^{M-s}$. Let $\\alpha_1$ be the coefficient of the simple root $-1$ in the recurrence expansion of $a_n^S-\\tfrac12$. Equivalently, apply the coefficients of $\\chi_S(X)/(X+1)$ to the centered initial values and divide by $\\chi_S'(-1)$:\n$$\n\\alpha_1=\\frac{\\sum_{s\\in S}\\sum_{i=M-s}^{M-1}(-1)^i(a_i^S-\\tfrac12)}{\\sum_{s\\in S}s}.\n$$\nIs $\\alpha_1\\ne0$ for every such $S$?",
+          "title": "Nonvanishing of the alternating coefficient in all-odd randomized subtraction games (Capitelli–Somma Question 3.4)",
+          "value": "Nonvanishing shows that the even and odd winning probabilities have distinct limiting values for every all-odd gcd-one subtraction set."
+        },
+        "zh": {
+          "statement": "设 $S$ 是由正奇数组成的有限非空集合，满足 $\\gcd S=1$，记 $M=\\max S$。当堆中有 $n$ 枚筹码时，从合法减法 $A_n=\\{s\\in S:s\\le n\\}$ 中等概率选择一步。无合法走法的玩家判负。记下一位行动者的胜率为 $a_n^S$。若 $A_n$ 为空，则 $a_n^S=0$。否则 $a_n^S=1-|A_n|^{-1}\\sum_{s\\in A_n}a_{n-s}^S$。\n\n中心化递推的特征多项式为 $\\chi_S(X)=|S|X^M+\\sum_{s\\in S}X^{M-s}$。记 $\\alpha_1$ 为 $a_n^S-\\tfrac12$ 的递推展开中单根 $-1$ 对应的系数。将 $\\chi_S(X)/(X+1)$ 的各项系数与中心化初值对应相乘、求和，再除以 $\\chi_S'(-1)$，便得到同一系数\n$$\n\\alpha_1=\\frac{\\sum_{s\\in S}\\sum_{i=M-s}^{M-1}(-1)^i(a_i^S-\\tfrac12)}{\\sum_{s\\in S}s}.\n$$\n对每个这样的 $S$，是否都有 $\\alpha_1\\ne0$？",
+          "title": "全奇随机减法游戏的交替项系数是否非零（Capitelli–Somma 问题 3.4）",
+          "value": "该系数非零意味着，对每个全奇且最大公因数为一的减法集，偶数与奇数堆大小对应的胜率子序列有不同的极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicolás Capitelli",
+          "Francisco Somma"
+        ],
+        "locator": "arXiv:2405.19593v1, Question 3.4, §3, printed and PDF p. 9. The all-odd context is on pp. 7–8. Equations (2)–(5) define the recurrence and coefficient on pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Capitelli and Somma posed the question and proved the characteristic-root bound and simplicity of −1 in Proposition 3.1. TrureTuring established all-odd nonconvergence and exact parity limits. The signed-window identity identifies their limit parameter with the characteristic coefficient and yields the affirmative answer.",
+        "revision": "03ac2c646f0dd36e09e45ed456e6cd967b49fab3",
+        "sha256": "7870a8c20966e08d45ce6b7606e463d3ec9da4971a30ecb0af616b4dc4087aa1"
+      },
+      "state": "preparing",
+      "target_digest": "69fc208210291e8b302528d3d5657628faf1c8a609a838cb3c6a74e6da121070"
+    }
+  }
 }
